@@ -1,23 +1,22 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import nftImage from "../../images/nftImage.jpg";
 import axios from "axios";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 const getSlidesToShow = (width) => {
-    if (width <= 760) return 1;
-    if (width <= 900) return 2;
-    if (width <= 1024) return 3;
-    return 4;
-  };
+  if (width <= 760) return 1;
+  if (width <= 900) return 2;
+  if (width <= 1024) return 3;
+  return 4;
+};
 
 const HotCollections = () => {
   const [nft, setNFT] = useState([]);
   const [loading, setLoading] = useState(true);
   const [slidesToShow, setSlidesToShow] = useState(() =>
-    getSlidesToShow(window.innerWidth)
+    getSlidesToShow(window.innerWidth),
   );
 
   async function getNFTs() {
@@ -38,37 +37,12 @@ const HotCollections = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  console.log(nft);
-
   const settings = {
     dots: false,
     infinite: true,
     speed: 500,
     slidesToShow: slidesToShow,
     slidesToScroll: 1,
-    responsive: [
-      {
-        breakpoint: 1024,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 1,
-        },
-      },
-      {
-        breakpoint: 900,
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 1,
-        },
-      },
-      {
-        breakpoint: 760,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
-        },
-      },
-    ],
   };
 
   return (
@@ -85,9 +59,7 @@ const HotCollections = () => {
             <Slider {...settings}>
               {loading
                 ? new Array(6).fill(null).map((_, index) => (
-                    <div
-                      key={index}
-                    >
+                    <div key={index}>
                       <div className="nft_coll nft__coll--skeleton">
                         <div className="nft_wrap">
                           <div className="img-fluid img__fluid--skeleton"></div>
@@ -104,9 +76,7 @@ const HotCollections = () => {
                     </div>
                   ))
                 : nft.map((nft) => (
-                    <div
-                      key={nft.nftId}
-                    >
+                    <div key={nft.nftId}>
                       <div className="nft_coll">
                         <div className="nft_wrap">
                           <Link to="/item-details">
